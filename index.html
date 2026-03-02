@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cozy Cat Hello World</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="app-container">
+        <button id="sound-btn" class="sound-toggle" aria-label="Toggle Sound">
+            <span class="icon">🔇</span>
+            <span class="label">Sound Off</span>
+        </button>
+
+        <main class="card glass-effect">
+            <div class="cat-frame">
+                <img id="cat-img" src="" alt="Loading cute cat..." loading="lazy">
+                <div class="loader" id="loader"></div>
+            </div>
+
+            <div class="content">
+                <h1 id="greeting">Hello World</h1>
+                <p id="status">System Ready...</p>
+
+                <div class="stats-pill">
+                    ❤️ <span id="love-count">0</span>
+                </div>
+
+                <div class="controls">
+                    <button id="pet-btn" class="btn primary-btn">
+                        Pet Me!
+                    </button>
+                    <button id="new-cat-btn" class="btn icon-btn" title="New Cat">
+                        🔄
+                    </button>
+                </div>
+
+                <div class="lang-wrapper">
+                    <select id="lang-select">
+                        <option value="zh-TW">繁體中文</option>
+                        <option value="en">English</option>
+                        <option value="jp">日本語</option>
+                        <option value="meow">Meow (Cat Lang)</option>
+                    </select>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>

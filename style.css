@@ -1,0 +1,174 @@
+:root {
+    /* 溫馨配色：桃子、奶油、淡藍 */
+    --bg-gradient: linear-gradient(135deg, #fff1eb 0%, #ace0f9 100%);
+    --card-bg: rgba(255, 255, 255, 0.75);
+    --primary: #ff9a9e;     /* 溫暖粉 */
+    --primary-dark: #e8888c;
+    --text-main: #5d4037;   /* 柔和棕色 */
+    --text-sec: #8d6e63;
+    --radius: 24px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Fredoka', sans-serif;
+    background: var(--bg-gradient);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-main);
+    overflow: hidden; /* 防止捲動 */
+}
+
+/* 當呼嚕聲開啟時，畫面會跟著呼吸 */
+body.is-purring .card {
+    animation: breathe 3s ease-in-out infinite;
+    box-shadow: 0 10px 40px rgba(255, 154, 158, 0.5);
+}
+
+@keyframes breathe {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+}
+
+.app-container {
+    width: 90%;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* 音效按鈕 */
+.sound-toggle {
+    background: rgba(255,255,255,0.8);
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--text-sec);
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    transition: all 0.3s;
+}
+
+.sound-toggle.active {
+    background: #aed581;
+    color: white;
+}
+
+/* 主卡片設計 */
+.card {
+    background: var(--card-bg);
+    backdrop-filter: blur(12px); /* 磨砂玻璃效果 */
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: var(--radius);
+    padding: 24px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    border: 2px solid rgba(255,255,255,0.8);
+    transition: transform 0.3s ease;
+}
+
+/* 貓咪相框 */
+.cat-frame {
+    width: 100%;
+    height: 240px;
+    background-color: #fce4ec;
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    margin-bottom: 20px;
+}
+
+#cat-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+#cat-img.loaded { opacity: 1; }
+
+/* 載入動畫 */
+.loader {
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 30px; height: 30px;
+    border: 3px solid #ffd1d4;
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 1s infinite linear;
+    transform: translate(-50%, -50%);
+}
+@keyframes spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+/* 文字樣式 */
+h1 { font-size: 2rem; margin-bottom: 5px; color: var(--text-main); }
+p { font-size: 0.9rem; color: var(--text-sec); margin-bottom: 15px; }
+
+.stats-pill {
+    display: inline-flex;
+    align-items: center;
+    background: white;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: bold;
+    color: var(--primary);
+    margin-bottom: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+/* 按鈕群組 */
+.controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.btn {
+    border: none;
+    padding: 12px;
+    border-radius: 14px;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: transform 0.1s, box-shadow 0.2s;
+}
+
+.btn:active { transform: scale(0.95); }
+
+.primary-btn {
+    flex: 1;
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 4px 0 var(--primary-dark); /* Q彈立體感 */
+}
+.primary-btn:active {
+    box-shadow: 0 0 0 transparent;
+    transform: translateY(4px);
+}
+
+.icon-btn {
+    width: 50px;
+    background: white;
+    font-size: 1.2rem;
+    color: var(--text-main);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+select {
+    padding: 6px 12px;
+    border: 1px solid rgba(255,255,255,0.5);
+    background: rgba(255,255,255,0.6);
+    border-radius: 10px;
+    color: var(--text-sec);
+    outline: none;
+}
